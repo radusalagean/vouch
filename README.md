@@ -93,7 +93,7 @@ or use **Extensions → ⋯ → Install from VSIX…**.
 
 1. Open a git repository.
 2. Run **`Vouch: Initialize in workspace`** from the command palette. This creates `.vouch/config.json` and adds a `merge=union` hint for `.vouch/reviews/**` to `.gitattributes`.
-3. Read some code. Select the lines you reviewed and run **`Vouch: Review selected lines`** (also on the editor's right-click **Vouch** submenu). Add an optional comment.
+3. Read some code. Select the lines you reviewed and run **`Vouch: Review selected lines`** (also on the editor's right-click **Vouch** submenu). Reviews are recorded immediately - no message prompt.
 4. A teal pill appears in the gutter, spanning every line of the range, and a `✓ Reviewed by you, just now` CodeLens sits above it.
 5. Open the **Vouch** view in the activity bar for workspace-wide coverage — an honest per-file/per-folder tree and a **Reviewers** section.
 
@@ -123,7 +123,7 @@ Resolution follows the code through rebases and line shifts, but degrades honest
 
 ### Superseding your own reviews
 
-Reviewing a scope that **fully encloses** your earlier reviews (e.g. a whole function or file over reviews of pieces inside it) supersedes them: the new review becomes current and the absorbed ones stay navigable as chain history in the timeline, with a `supersedes N earlier reviews` note on hover. Partial overlap never supersedes - those reviews coexist as peers. If any absorbed review carries a comment or was dismissed, Vouch asks before writing: you can copy the old comments into the new review as an editable prefill, or view a diff of what changed under a dismissed one. Rationale lives in [ADR 0001](docs/adr/0001-supersede-on-enclosure-only.md); the shared vocabulary is in [CONTEXT.md](CONTEXT.md).
+Reviewing a scope that **fully encloses** your earlier reviews (e.g. a whole function or file over reviews of pieces inside it) supersedes them: the new review becomes current and the absorbed ones stay navigable as chain history in the timeline, with a `supersedes N earlier reviews` note on hover. Partial overlap never supersedes - those reviews coexist as peers. If any absorbed review carries a comment or was dismissed, Vouch asks before writing: you can copy the old comments into the new review, or view a diff of what changed under a dismissed one. Rationale lives in [ADR 0001](docs/adr/0001-supersede-on-enclosure-only.md); the shared vocabulary is in [CONTEXT.md](CONTEXT.md).
 
 ### Honest coverage
 

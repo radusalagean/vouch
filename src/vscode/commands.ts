@@ -157,7 +157,7 @@ async function attest(
   const candidates = supersedeCandidates({ author, kind, symbol, range, existingCurrent: existing })
   const summary = summarizeCandidates(candidates)
 
-  let prefill = ''
+  let copiedComment = ''
   // Confirm before superseding a record whose location could not be proven
   // (ambiguous), not only comment/dismissed ones - otherwise a symbol-blind
   // or duplicate-content record could be silently revoked by a new review.
@@ -207,16 +207,10 @@ async function attest(
         inspecting = true
         continue
       }
-      if (choice === 'Copy comments & continue') prefill = prefillComment(candidates)
+      if (choice === 'Copy comments & continue') copiedComment = prefillComment(candidates)
       break
     }
   }
-
-  const comment = await vscode.window.showInputBox({
-    prompt: 'Vouch: optional comment (Enter to skip)',
-    value: prefill,
-  })
-  if (comment === undefined) return // Esc cancels
 
   const commit = (await headSha(rootDir)) ?? ''
   const dirty = commit ? await isDirty(rootDir, sourcePath) : false
@@ -273,7 +267,7 @@ async function attest(
     anchorSymbol,
     range: finalRange,
     docText: finalDocText,
-    comment: comment || undefined,
+    comment: copiedComment || undefined,
     supersedeId,
     existingCurrent: finalExisting,
   })
